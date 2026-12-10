@@ -15,8 +15,7 @@
 \
 
 
-🌐 [**Live Demo**](https://your-vercel-app-url.vercel.app) · 📂 [**GitHub Repository**](https://github.com/shivutengali61-crypto/researchflow-ai)
-
+🌐 [**Live Demo**](https://research-paper-summarizer-nine.vercel.app/) · 📂 [**GitHub Repository**](https://github.com/shivamRider-create/paper_Summarizer)
 \</div>
 
 ---
