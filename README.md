@@ -1,381 +1,313 @@
-# 🧠 Research-Paper-Summarizer
+# Research-Paper-Summarizer
+
+<div align="center">
 
 ### Turn Dense Academic PDFs Into Actionable Research Solutions
 
-**AI-Powered Research Understanding, Drawback Detection, Discovery & Collaboration Platform**
+**AI-powered research understanding, drawback detection, discovery, and collaboration**
 
-🏛️ **REVA University** · *School of CSE (AIML/AIDS)* · **AI for Smart Campus · Project M31**
+[Live Demo](https://research-paper-summarizer-nine.vercel.app/) · [GitHub Repository](https://github.com/shivamRider-create/paper_Summarizer)
 
-\<div align="center">
+**REVA University** · School of CSE (AIML/AIDS) · AI for Smart Campus · Project M31
 
-
-
-
-
-\
-
-
-🌐 [**Live Demo**](https://research-paper-summarizer-nine.vercel.app/) · 📂 [**GitHub Repository**](https://github.com/shivamRider-create/paper_Summarizer)
 </div>
 
 ---
 
-## 💡 Why ResearchFlow AI?
+## Overview
 
-Traditional research summarizers mainly paraphrase abstracts and conclusions. ResearchFlow AI aims to go further.
+Research-Paper-Summarizer converts academic PDFs into structured research insights. The application helps users upload papers, extract text, generate summaries, identify technical drawbacks, explore solutions and datasets, ask questions, and export citations.
 
-It analyzes academic research papers to identify technical limitations, methodological drawbacks, computational constraints, potential biases and research opportunities.
+The project is built with Next.js, React, TypeScript, Google Gemini, Supabase, Firebase, Tailwind CSS, and PDF text extraction services.
 
-It then uses Gemini-powered analysis to suggest actionable architectural improvements, potential solutions and relevant benchmark datasets.
+## Key Features
 
-**Our goal:** Transform academic research from passive reading into actionable research development.
+- **PDF Upload and Validation:** Accept PDF documents and validate them by file metadata and PDF content.
+- **Paper Text Extraction:** Extract readable text for processing and analysis.
+- **AI Summaries:** Generate structured summaries, including key findings and research context.
+- **Drawback Analysis:** Classify research limitations by severity and identify possible improvements.
+- **Solution Mapping:** Recommend potential architectural changes, approaches, and benchmark datasets.
+- **AI Question Answering:** Ask questions about an uploaded or selected paper.
+- **Citation Export:** Export references in supported citation formats.
+- **Research Discovery:** Explore related topics and research directions.
+- **Collaborator Discovery:** Match users with similar research interests.
 
----
+## Application Workflows
 
-## ⚡ Core Workflows
+| Workflow | Description |
+| --- | --- |
+| Dashboard | Explore research metrics, domains, severity filters, and analysis summaries. |
+| Paper Library | View saved papers, metadata, methodology, readability, summaries, and citations. |
+| Upload and Analyze | Upload a PDF and run it through extraction and AI analysis. |
+| Limitation Finder | Identify limitations and map them to actionable recommendations. |
+| AI Q&A | Ask context-aware questions about the selected research paper. |
+| Collaboration | Find and organize work with students who share relevant research interests. |
 
-|  #  | Module                          | Key Features                                                                                                                                   |
-| :-: | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-|  01 | 📊 Dashboard                    | Interactive 3D research analysis pipeline, research KPIs, domain filters, severity filters and limitation-to-solution highlights.              |
-|  02 | 📚 Paper Library & Analysis     | Research paper management, reading time, methodology classification, reproducibility score, structured summaries, AI Q&A and citation exports. |
-|  03 | 📄 Upload & Analyze             | Drag-and-drop PDF upload, `%PDF-` magic-byte validation and a four-step extraction and solution-mapping pipeline.                              |
-|  04 | 🔍 Limitation & Solution Finder | Gemini-powered drawback analysis, severity classification and actionable architecture and dataset recommendations.                             |
-|  05 | 🤝 Collaborator Match           | Consent-based REVA student matching, research-interest similarity, matching explanations and collaborative squad notes.                        |
-
----
-
-## 🏗️ System Architecture
-
-ResearchFlow AI follows a modular architecture connecting PDF processing, NLP, generative AI, semantic similarity and secure data storage.
+## System Architecture
 
 ```mermaid
 flowchart LR
-    A["📄 Academic PDF Upload"] -->|"PDF Validation"| B["⚙️ PyMuPDF Layout Parser"]
-
-    B -->|"Clean and Chunk Text"| C["🧠 KeyBERT MMR and Metrics"]
-
-    C --> D["🔍 Gemini Drawback Audit"]
-
-    D -->|"High / Medium / Low"| E["💡 Actionable Stack and Dataset Fix"]
-
-    C -->|"Cosine Similarity"| F["🤝 Opt-In REVA Collaborators"]
-
-    E --> G[("🗄️ Supabase PostgreSQL + RLS")]
-    F --> G
-
-    G -->|"Fallback Handling"| H["🖥️ Next.js 15 Interactive UI"]
+    A[Academic PDF] --> B[PDF Validation]
+    B --> C[Text Extraction]
+    C --> D[Paper Analysis Engine]
+    D --> E[Google Gemini]
+    E --> F[Summaries and Drawbacks]
+    D --> G[Research Discovery]
+    G --> H[Collaborator Matching]
+    F --> I[Next.js Interface]
+    H --> I
+    I --> J[Supabase or Firebase]
 ```
 
-### Architecture Components
+### Core Components
 
-| Component      | Technology          | Responsibility                        |
-| -------------- | ------------------- | ------------------------------------- |
-| Frontend       | Next.js 15          | Interactive research dashboard        |
-| Programming    | TypeScript          | Type-safe application development     |
-| Styling        | Tailwind CSS        | Responsive interface                  |
-| AI Engine      | Google Gemini       | Research analysis and recommendations |
-| PDF Processing | PyMuPDF             | PDF text and metadata extraction      |
-| NLP            | KeyBERT             | Keyword extraction                    |
-| Database       | Supabase PostgreSQL | Persistent research data              |
-| Security       | Supabase RLS        | User-level data protection            |
-| Similarity     | Cosine Similarity   | Research and collaborator matching    |
-| Deployment     | Vercel              | Web application hosting               |
+| Component | Technology | Responsibility |
+| --- | --- | --- |
+| Frontend | Next.js 15 and React 19 | Application interface and workflows |
+| Language | TypeScript | Type-safe application code |
+| Styling | Tailwind CSS | Responsive UI design |
+| AI | Google Gemini | Summaries, Q&A, and drawback analysis |
+| PDF Processing | `unpdf` and server utilities | PDF parsing and text extraction |
+| Database | Supabase and PostgreSQL | Structured application data |
+| Authentication and Storage | Supabase and Firebase | Identity and data services |
+| Security | Supabase RLS and server-side environment variables | Access control and credential protection |
+| Deployment | Vercel | Web application hosting |
 
----
+## AI-Powered Features
 
-## 🧠 AI-Powered Research Intelligence
+### Research Understanding
 
-### 1. Research Paper Understanding
+- Extract and organize paper metadata.
+- Generate structured summaries.
+- Identify objectives, methods, results, and conclusions.
+- Explain technical concepts in accessible language.
 
-- Extract paper titles, authors and metadata.
-- Generate structured research summaries.
-- Understand research objectives and methodology.
-- Extract experiments, results and conclusions.
-- Identify limitations and technical drawbacks.
+### Drawback Detection
 
-### 2. Drawback Detection and Solution Mapping
+Limitations can be classified by severity:
 
-ResearchFlow AI classifies identified limitations into three severity levels:
+| Severity | Meaning |
+| --- | --- |
+| High | Critical technical or methodological issue |
+| Medium | Significant opportunity for improvement |
+| Low | Minor limitation or optimization opportunity |
 
-| Severity  | Meaning                                          |
-| --------- | ------------------------------------------------ |
-| 🔴 High   | Critical technical or methodological limitations |
-| 🟡 Medium | Significant improvement opportunities            |
-| 🟢 Low    | Minor limitations and optimization opportunities |
+Each identified drawback can be paired with:
 
-For each identified limitation, the system aims to recommend:
+- An alternative architectural or technical approach.
+- A possible implementation strategy.
+- A relevant benchmark dataset or evaluation resource.
+- A future research direction.
 
-- Potential architectural improvements.
-- Alternative technical approaches.
-- Relevant benchmark datasets.
-- Possible future research directions.
+### Research Q&A
 
-### 3. Research Discovery
+The Q&A workflow answers questions using the extracted paper context and AI-generated analysis.
 
-- Extract important research keywords.
-- Identify emerging research themes.
-- Discover related research papers.
-- Explore potential research gaps.
-- Recommend research topics.
+### Discovery and Collaboration
 
-### 4. Research Collaboration
-
-- Student research profiles.
-- Academic skills and interests.
+- Semantic research-topic matching.
 - Consent-based collaborator discovery.
-- Semantic similarity matching.
-- Matching explanations.
-- Collaborative research team formation.
+- Shared-interest explanations.
+- Collaborative research-team organization.
 
----
+## Security and Privacy
 
-## 🔐 Security and Data Protection
+- Keep API keys and server secrets outside client-side code.
+- Use environment variables for provider credentials.
+- Apply Supabase Row Level Security to database tables.
+- Restrict access to private or uploaded documents.
+- Use consent-based collaborator matching.
+- Replace example credentials before deploying.
 
-ResearchFlow AI uses Supabase security features to protect research documents and student information.
+Do not commit real API keys, database passwords, service-account credentials, or private environment files.
 
-- Supabase PostgreSQL for structured data.
-- Row Level Security (RLS) for database access control.
-- Consent-gated collaborator discovery.
-- Secure document access.
-- Environment-based API credentials.
-- Server-side Gemini API integration.
-- No privileged credentials exposed in frontend code.
-
-**Privacy principle:** Student collaboration profiles should only participate in matching when the student has explicitly granted consent.
-
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 **Frontend**
 
 - Next.js 15
-- React
+- React 19
 - TypeScript
 - Tailwind CSS
+- Lucide React
 
-**Artificial Intelligence**
+**AI and Document Processing**
 
 - Google Gemini API
-- Natural Language Processing
-- KeyBERT
-- Semantic Similarity
-- Recommendation Systems
+- PDF text extraction with `unpdf`
+- Natural-language research analysis
 
-**Document Processing**
-
-- Python
-- PyMuPDF
-- PDF Validation
-- Text Extraction and Chunking
-
-**Database and Backend Services**
+**Data and Authentication**
 
 - Supabase
 - PostgreSQL
-- Supabase Authentication
-- Supabase Storage
-- Row Level Security
+- Firebase
+- Supabase Row Level Security
 
 **Development and Deployment**
 
-- Visual Studio Code
-- Google AI Studio
-- Git
-- GitHub
+- npm or Bun
+- ESLint
+- Git and GitHub
 - Vercel
 
----
-
-## 📂 Project Structure
-
-The application is organized around the following logical modules. The exact generated source structure may evolve during implementation.
+## Project Structure
 
 ```text
-ResearchFlow-AI/
-│
-├── frontend/
-│   ├── app/
-│   ├── components/
-│   ├── hooks/
-│   ├── lib/
-│   └── public/
-│
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── services/
-│   │   ├── core/
-│   │   └── main.py
-│   └── tests/
-│
-├── pdf-processing/
-│
-├── research-engine/
-│
-├── database/
-│   ├── migrations/
-│   └── schema/
-│
-├── docs/
-│
-├── tests/
-│
+.
+├── app/
+│   ├── api/
+│   │   ├── ai/
+│   │   │   ├── drawbacks/
+│   │   │   ├── qa/
+│   │   │   └── summarize/
+│   │   └── pdf/extract/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+├── hooks/
+├── lib/
 ├── .env.example
-├── .gitignore
+├── firestore.rules
+├── package.json
+├── next.config.ts
+├── tsconfig.json
 └── README.md
 ```
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js
-- npm
-- Python
+- Node.js 20 or later
+- npm or Bun
 - Git
-- Supabase account
-- Google Gemini API access
+- A Google Gemini API key
+- Optional Supabase or Firebase configuration
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shivutengali61-crypto/researchflow-ai.git
-
-cd researchflow-ai
+git clone https://github.com/shivamRider-create/paper_Summarizer.git
+cd paper_Summarizer
 ```
 
-### 2. Configure Environment Variables
+### 2. Install Dependencies
 
-Create environment configuration files according to the frontend and backend setup.
+Using npm:
 
-Required credentials may include:
+```bash
+npm install
+```
+
+Using Bun:
+
+```bash
+bun install
+```
+
+### 3. Configure Environment Variables
+
+Create a local environment file:
+
+```bash
+cp .env.example .env.local
+```
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Then add the required values:
 
 ```env
-SUPABASE_URL=
-SUPABASE_PUBLISHABLE_KEY=
-SUPABASE_SECRET_KEY=
-GEMINI_API_KEY=
+GEMINI_API_KEY="your-gemini-api-key"
+NEXT_PUBLIC_SUPABASE_URL="your-supabase-url"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="your-supabase-anon-key"
 ```
 
-**Security:** Keep secret keys exclusively in trusted server-side environments. Never commit real credentials to GitHub.
+For local PostgreSQL development, the example file also provides PostgreSQL settings.
 
-### 3. Install Dependencies
+### 4. Start the Development Server
 
-Install the frontend and backend dependencies using the package manifests provided in their respective directories.
+Using npm:
 
-### 4. Configure Supabase
+```bash
+npm run dev
+```
 
-1. Create a Supabase project.
-2. Configure PostgreSQL tables.
-3. Enable Row Level Security.
-4. Configure authentication.
-5. Create private research document storage.
-6. Apply database migrations and security policies.
+Using Bun:
 
-### 5. Run the Application
+```bash
+bun run dev
+```
 
-Follow the frontend and backend run commands documented in their respective project directories.
+Open `http://localhost:3000`.
 
----
+## Available Scripts
 
-## 🧪 Development and Testing
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
 
-\<details> \<summary>\<strong>Testing Overview\</strong>\</summary>
+## Testing
 
-The project notes report the following test status:
+Run the lint check:
 
-| Metric             | Result |
-| ------------------ | -----: |
-| Tests passed       |     19 |
-| Tests failed       |      0 |
-| Total tests        |     19 |
-| Reported pass rate |   100% |
+```bash
+npm run lint
+```
 
-\</details>
+Create a production build:
 
-### Important Testing Areas
+```bash
+npm run build
+```
 
-- PDF upload validation.
-- PDF text extraction.
-- Metadata processing.
-- AI response handling.
-- Limitation classification.
-- Research similarity calculations.
-- Collaborator consent verification.
-- Database access policies.
-- Error handling and fallback behavior.
+The repository includes test modules for research-engine behavior, Supabase data mapping, and workflow preview logic.
 
-*Test results should be updated whenever the test suite changes.*
+## Team M31
 
----
+| Team Member | Responsibility |
+| --- | --- |
+| Shivakumar | Backend Development |
+| Shivam Vishwakarma | Frontend and UI |
+| Vamshi Krishna M V | Team Development |
+| Dhanush T R | Team Development |
+| Dobariya Vansh | Team Development |
 
-## 👥 Team M31 – Individual Contributions
+## Project Information
 
-**University:** REVA University
-**Project:** Research Paper Summarizer
-**Team:** M31 – Tech Team
+- **University:** REVA University
+- **School:** School of CSE (AIML/AIDS)
+- **Theme:** AI for Smart Campus
+- **Project:** Research-Paper-Summarizer
+- **Platform Name:** ResearchFlow AI
+- **Team:** M31 – Tech Team
 
-| Team Member        | Responsibility      |
-| ------------------ | ------------------- |
-| Shivakumar         | Backend Development |
-| Shivam Vishwakarma | Frontend and UI     |
-| Vamshi Krishna M V | Team Development    |
-| Dhanush T R        | Team Development    |
-| Dobariya Vansh     | Team Development    |
+## Future Enhancements
 
-All team members are expected to contribute actual code, test their modules and understand the overall system architecture.
-
----
-
-## 🎯 Project Objectives
-
-1. Simplify academic research paper understanding.
-2. Identify research limitations and technical drawbacks.
-3. Recommend actionable research solutions.
-4. Discover meaningful research topics.
-5. Enable semantic research paper discovery.
-6. Connect students with similar research interests.
-7. Encourage undergraduate research and collaboration.
+- Multi-paper comparative analysis
+- Advanced research-gap detection
+- Research trend visualization
+- Improved recommendation algorithms
+- Shared research team workspaces
+- Exportable academic reports
+- Advanced semantic paper retrieval
+- Research progress tracking
 
 ---
 
-## 🔮 Future Enhancements
+<div align="center">
 
-- Multi-paper comparative research intelligence.
-- Advanced research gap detection.
-- Research trend visualization.
-- Improved recommendation algorithms.
-- Research team workspace.
-- Exportable academic reports.
-- Advanced semantic paper retrieval.
-- Research progress tracking.
+**Read smarter. Discover better. Research together.**
 
----
+Built by Team M31 at REVA University.
 
-## 🎓 Academic Information
-
-**Project Name:** Research Paper Summarizer
-**Platform Name:** ResearchFlow AI
-**Project ID:** 
-**University:** REVA University
-**School:** CSE (AIML/AIDS)
-**Category:** Research and Innovation
-**Theme:** AI for Smart Campus
-**Team:**  – Tech Team
-
----
-
-\<div align="center">
-
-### 🧠 ResearchFlow AI
-
-**Read Smarter. Discover Better. Research Together.**
-
-Built with ❤️ by Team Tech
-
-🏛️ REVA University
-
-\</div>
+</div>
