@@ -16,7 +16,7 @@
 
 
 🌐 [**Live Demo**](https://research-paper-summarizer-nine.vercel.app/) · 📂 [**GitHub Repository**](https://github.com/shivamRider-create/paper_Summarizer)
-\</div>
+</div>
 
 ---
 
