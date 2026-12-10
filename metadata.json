@@ -1,0 +1,6 @@
+{
+  "name": "Research Paper Summarizer",
+  "description": "AI-Powered Research Understanding, Discovery and Collaboration Platform for REVA University Smart Campus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

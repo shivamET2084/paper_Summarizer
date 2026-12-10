@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "ResearchPaper": {
+      "title": "ResearchPaper",
+      "description": "Uploaded academic research manuscript with extracted text, KeyBERT keywords, structured Gemini summary, academic metrics, and drawback-to-solution mappings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "authors": { "type": "string", "maxLength": 400 },
+        "publicationYear": { "type": "string", "maxLength": 12 },
+        "domain": { "type": "string", "maxLength": 120 },
+        "abstractText": { "type": "string", "maxLength": 4000 },
+        "extractedText": { "type": "string", "maxLength": 24000 },
+        "pageCount": { "type": "number" },
+        "fileSizeBytes": { "type": "number" },
+        "keywords": { "type": "array", "description": "Up to 15 ranked KeyBERT keyword entries" },
+        "objectives": { "type": "string", "maxLength": 4000 },
+        "methodology": { "type": "string", "maxLength": 4000 },
+        "experimentsResults": { "type": "string", "maxLength": 4000 },
+        "conclusions": { "type": "string", "maxLength": 4000 },
+        "limitations": { "type": "string", "maxLength": 4000 },
+        "researchGaps": { "type": "string", "maxLength": 4000 },
+        "estimatedReadMinutes": { "type": "number" },
+        "methodologyType": { "type": "string", "maxLength": 80 },
+        "reproducibilityScore": { "type": "number" },
+        "drawbackSolutions": { "type": "array", "description": "Up to 10 structured Limitation -> Proposed Solution audit objects" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "authors", "domain", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Consent-protected student researcher profile for semantic collaborator matching at REVA University.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 120 },
+        "academicYear": { "type": "string", "maxLength": 40 },
+        "primaryDomain": { "type": "string", "maxLength": 120 },
+        "researchInterests": { "type": "array", "description": "Up to 12 interest strings" },
+        "technicalSkills": { "type": "array", "description": "Up to 15 skill strings" },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "consentGranted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "fullName", "department", "primaryDomain", "consentGranted", "createdAt", "updatedAt"]
+    },
+    "WorkspaceNote": {
+      "title": "WorkspaceNote",
+      "description": "Collaborative research squad note scoped to an authenticated researcher.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "linkedPaperTitle": { "type": "string", "maxLength": 300 },
+        "collaboratorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "content", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/papers/{paperId}": {
+      "schema": { "$ref": "#/entities/ResearchPaper" },
+      "description": "User-owned uploaded research papers with Gemini summaries, academic metrics, and drawback-to-solution audits."
+    },
+    "/student_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Consent-gated student researcher profiles readable by peers only when consentGranted == true."
+    },
+    "/workspace_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/WorkspaceNote" },
+      "description": "Owner-scoped collaborative workspace notes and team activity records."
+    }
+  }
+}

@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: #0f172a;
+    background-color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Modern SaaS Primary CTA shimmer + tactile physics (compositor-only) */
+.btn-shimmer-primary {
+  position: relative;
+  overflow: hidden;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease;
+}
+
+.btn-shimmer-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-shimmer-primary:hover {
+  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.55);
+}
+
+.btn-shimmer-primary:active {
+  transform: scale(0.95);
+}
+
+/* Secondary Ghost/Outline button crisp border-glow hover */
+.btn-ghost-glow {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.btn-ghost-glow:hover {
+  border-color: rgba(99, 102, 241, 0.65);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+}
+
+.btn-ghost-glow:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer-primary::after {
+    display: none;
+  }
+  .btn-shimmer-primary:active,
+  .btn-ghost-glow:active {
+    transform: none;
+  }
+  .spotlight-surface::before,
+  .spotlight-surface::after,
+  .svg-pulse-stream,
+  .audit-flow-dash {
+    animation: none !important;
+  }
+  .spotlight-surface::before,
+  .spotlight-surface::after {
+    display: none;
+  }
+}
+
+/* Buttery-smooth desktop-only 60fps cursor system (outer lerp ring + 6px 1:1 inner dot) */
+.cursor-ring-overlay {
+  border: 1.5px solid rgba(99, 102, 241, 0.48);
+  background-color: rgba(99, 102, 241, 0.03);
+  box-shadow: 0 0 18px -4px rgba(99, 102, 241, 0.28);
+  will-change: transform, opacity;
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms ease;
+}
+
+.cursor-ring-overlay[data-hover="interactive"] {
+  border-color: rgba(99, 102, 241, 0.72);
+  background-color: rgba(99, 102, 241, 0.12);
+  box-shadow: 0 0 26px -2px rgba(99, 102, 241, 0.38);
+}
+
+.cursor-ring-overlay[data-hover="card"] {
+  border-color: rgba(79, 70, 229, 0.52);
+  background-color: rgba(99, 102, 241, 0.07);
+  box-shadow: 0 0 22px -3px rgba(56, 189, 248, 0.3);
+}
+
+.cursor-ring-overlay[data-pressed="true"] {
+  border-color: rgba(79, 70, 229, 0.92);
+  background-color: rgba(79, 70, 229, 0.18);
+}
+
+.cursor-dot-overlay {
+  background-color: rgba(79, 70, 229, 0.92);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.55);
+  will-change: transform, opacity;
+  transition: opacity 150ms ease, background-color 150ms ease;
+}
+
+.cursor-dot-overlay[data-hover="interactive"] {
+  background-color: rgba(34, 211, 238, 0.95);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+}
+
+/* Cursor-following ambient radial spotlight + border-glow tracking (--mouse-x, --mouse-y via rAF) */
+.spotlight-surface {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spot-opacity: 0;
+}
+
+.spotlight-surface::before,
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ambient interior soft indigo/cyan radial spotlight */
+.spotlight-surface-light::before {
+  z-index: 1;
+  background: radial-gradient(
+    360px circle at var(--mouse-x) var(--mouse-y),
+    rgba(99, 102, 241, 0.095),
+    rgba(34, 211, 238, 0.055) 42%,
+    transparent 74%
+  );
+}
+
+.spotlight-surface-dark::before {
+  z-index: 1;
+  background: radial-gradient(
+    520px circle at var(--mouse-x) var(--mouse-y),
+    rgba(99, 102, 241, 0.24),
+    rgba(34, 211, 238, 0.13) 40%,
+    transparent 72%
+  );
+}
+
+/* Crisp border-glow tracking rim (1.5px composite mask) */
+.spotlight-surface-light::after {
+  z-index: 2;
+  padding: 1.5px;
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    rgba(79, 70, 229, 0.65),
+    rgba(6, 182, 212, 0.42) 45%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.spotlight-surface-dark::after {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(34, 211, 238, 0.72),
+    rgba(129, 140, 248, 0.5) 45%,
+    transparent 74%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Animated SVG stroke-dashoffset light pulses for Hero & Audit Flow Connectors */
+@keyframes svgPulseFlow {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes auditFlowPulse {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-pulse-stream {
+  stroke-dasharray: 18 46;
+  animation: svgPulseFlow 2.1s linear infinite;
+}
+
+.svg-branch-pulse {
+  stroke-dasharray: 8 16;
+  animation: svgPulseFlow 1.4s linear infinite;
+}
+
+.audit-flow-dash {
+  stroke-dasharray: 10 26;
+  animation: auditFlowPulse 1.65s linear infinite;
+  transition: stroke-width 180ms ease;
+}
+
+.group:hover .audit-flow-dash {
+  animation-duration: 0.75s;
+}
+
+

@@ -1,0 +1,205 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidKeywordList(listVal) {
+      return listVal is list && listVal.size() <= 15 && (listVal.size() == 0 || listVal[0] is map);
+    }
+
+    function isValidDrawbackList(listVal) {
+      return listVal is list && listVal.size() <= 10 && (listVal.size() == 0 || listVal[0] is map);
+    }
+
+    function isValidStringList(listVal, maxLen) {
+      return listVal is list && listVal.size() <= maxLen && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 80));
+    }
+
+    // Pillar 2: Entity Validation Blueprints
+    function isValidPaper(data, docId) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'title', 'authors', 'publicationYear', 'domain',
+        'abstractText', 'extractedText', 'pageCount', 'fileSizeBytes',
+        'keywords', 'objectives', 'methodology', 'experimentsResults',
+        'conclusions', 'limitations', 'researchGaps', 'estimatedReadMinutes',
+        'methodologyType', 'reproducibilityScore', 'drawbackSolutions',
+        'isPublic', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerId', 'title', 'authors', 'publicationYear', 'domain',
+        'abstractText', 'extractedText', 'pageCount', 'fileSizeBytes',
+        'keywords', 'objectives', 'methodology', 'experimentsResults',
+        'conclusions', 'limitations', 'researchGaps', 'estimatedReadMinutes',
+        'methodologyType', 'reproducibilityScore', 'drawbackSolutions',
+        'isPublic', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == docId
+      && data.ownerId is string && data.ownerId == request.auth.uid
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 300
+      && data.authors is string && data.authors.size() <= 400
+      && data.publicationYear is string && data.publicationYear.size() <= 12
+      && data.domain is string && data.domain.size() <= 120
+      && data.abstractText is string && data.abstractText.size() <= 4000
+      && data.extractedText is string && data.extractedText.size() <= 24000
+      && data.pageCount is number && data.pageCount >= 1 && data.pageCount <= 500
+      && data.fileSizeBytes is number && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 20971520
+      && isValidKeywordList(data.keywords)
+      && data.objectives is string && data.objectives.size() <= 4000
+      && data.methodology is string && data.methodology.size() <= 4000
+      && data.experimentsResults is string && data.experimentsResults.size() <= 4000
+      && data.conclusions is string && data.conclusions.size() <= 4000
+      && data.limitations is string && data.limitations.size() <= 4000
+      && data.researchGaps is string && data.researchGaps.size() <= 4000
+      && data.estimatedReadMinutes is number && data.estimatedReadMinutes >= 1 && data.estimatedReadMinutes <= 300
+      && data.methodologyType is string && data.methodologyType.size() <= 80
+      && data.reproducibilityScore is number && data.reproducibilityScore >= 0 && data.reproducibilityScore <= 100
+      && isValidDrawbackList(data.drawbackSolutions)
+      && data.isPublic is bool;
+    }
+
+    function isValidStudentProfile(data, docId) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'fullName', 'department', 'academicYear', 'primaryDomain',
+        'researchInterests', 'technicalSkills', 'bio', 'consentGranted', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerId', 'fullName', 'department', 'academicYear', 'primaryDomain',
+        'researchInterests', 'technicalSkills', 'bio', 'consentGranted', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == docId
+      && data.ownerId is string && data.ownerId == request.auth.uid
+      && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+      && data.department is string && data.department.size() <= 120
+      && data.academicYear is string && data.academicYear.size() <= 40
+      && data.primaryDomain is string && data.primaryDomain.size() <= 120
+      && isValidStringList(data.researchInterests, 12)
+      && isValidStringList(data.technicalSkills, 15)
+      && data.bio is string && data.bio.size() <= 1000
+      && data.consentGranted is bool;
+    }
+
+    function isValidWorkspaceNote(data, docId) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'title', 'content', 'linkedPaperTitle', 'collaboratorName', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerId', 'title', 'content', 'linkedPaperTitle', 'collaboratorName', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == docId
+      && data.ownerId is string && data.ownerId == request.auth.uid
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 200
+      && data.content is string && data.content.size() <= 4000
+      && data.linkedPaperTitle is string && data.linkedPaperTitle.size() <= 300
+      && data.collaboratorName is string && data.collaboratorName.size() <= 120;
+    }
+
+    // Collection 1: Research Papers
+    match /papers/{paperId} {
+      allow get: if isSignedIn() && isValidId(paperId) && (
+        existing().ownerId == request.auth.uid || existing().isPublic == true
+      );
+      allow list: if isSignedIn() && (
+        existing().ownerId == request.auth.uid || existing().isPublic == true
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(paperId)
+        && isValidPaper(incoming(), paperId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(paperId)
+        && isValidPaper(incoming(), paperId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'authors', 'publicationYear', 'domain', 'abstractText',
+          'keywords', 'objectives', 'methodology', 'experimentsResults',
+          'conclusions', 'limitations', 'researchGaps', 'estimatedReadMinutes',
+          'methodologyType', 'reproducibilityScore', 'drawbackSolutions',
+          'isPublic', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(paperId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Collection 2: Consent-Protected Student Profiles
+    match /student_profiles/{profileId} {
+      allow get: if isSignedIn() && isValidId(profileId) && (
+        existing().ownerId == request.auth.uid || existing().consentGranted == true
+      );
+      allow list: if isSignedIn() && (
+        existing().ownerId == request.auth.uid || existing().consentGranted == true
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(profileId)
+        && isValidStudentProfile(incoming(), profileId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(profileId)
+        && isValidStudentProfile(incoming(), profileId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'department', 'academicYear', 'primaryDomain',
+          'researchInterests', 'technicalSkills', 'bio', 'consentGranted', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(profileId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Collection 3: Owner-Scoped Collaborative Workspace Notes
+    match /workspace_notes/{noteId} {
+      allow get: if isSignedIn() && isValidId(noteId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(noteId)
+        && isValidWorkspaceNote(incoming(), noteId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(noteId)
+        && isValidWorkspaceNote(incoming(), noteId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'content', 'linkedPaperTitle', 'collaboratorName', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(noteId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}
